@@ -1,6 +1,6 @@
 # HANDOFF.md
 
-Rewritten 2026-11-29 on branch `claude/work-orders-2026-11-29` (v0.3 work, WO-STRUCTURED-CREDIT-4). Not merged to `main` (`ca00cde`).
+Rewritten 2026-11-29 on branch `claude/work-orders-2026-11-29` (v0.3 work, WO-STRUCTURED-CREDIT-4). Fast-forwarded into `main` at `b33697f` on Sam's yes (2026-11-29); this note was updated afterwards on the work branch only.
 
 ## Status
 
@@ -31,11 +31,14 @@ Rewritten 2026-11-29 on branch `claude/work-orders-2026-11-29` (v0.3 work, WO-ST
 4. If real filings carry a return-to-master-servicer date, `in_special_servicing()` must not count a loan that has gone back.
 5. Add trimmed real-shape regression fixtures. Never commit raw filings (`data/raw/` is git-ignored).
 
+## Decided
+
+- PR #1 (Codex) closed on Sam's yes. Its accurate wording is in the README; its digest file never landed.
+- Pages is still not enabled (404); it would show synthetic data.
+
 ## Waiting on Sam
 
-- PR #1 (Codex, `codex/pin-cmbs-fixture-replay`): close it (recommended) or merge. Its 53 tests pass and `sha256sum -c checks/fixture-dashboard.sha256` is OK, but git and CI's `build --check` already pin the fixtures and page, nothing runs the digest file, and its "live retrieval is a separate manual operation" wording is superseded. Its accurate wording (synthetic numbers; CI checks only contact syntax) is carried into the README.
-- Merge this branch to `main` (recommended), or leave it.
-- Pages is still not enabled (404); it would show synthetic data.
+- The `CMBS_CONTACT` secret (the wall above).
 
 ## Rules that still bind
 
