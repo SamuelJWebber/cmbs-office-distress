@@ -1,0 +1,87 @@
+name: live-ingest
+
+# Manual only. Fetches real SEC ABS-EE EX-102 files on a GitHub runner (the SEC
+# accepts runners with an honest User-Agent) and builds a throwaway dashboard.
+# It never commits and never touches docs/index.html. One EDGAR job at a time.
+
+on:
+  workflow_dispatch:
+    inputs:
+      query:
+        description: 'EDGAR full-text phrase to discover ABS-EE filers (optional), e.g. "Benchmark Mortgage Trust"'
+        required: false
+        default: ""
+      ciks:
+        description: "Comma-separated issuing-entity CIKs to fetch (optional)"
+        required: false
+        default: ""
+      months:
+        description: "Most recent ABS-EE filings per CIK"
+        required: false
+        default: "3"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: live-ingest
+  cancel-in-progress: false
+
+jobs:
+  ingest:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      CMBS_CONTACT: ${{ secrets.CMBS_CONTACT }}
+      INPUT_QUERY: ${{ inputs.query }}
+      INPUT_CIKS: ${{ inputs.ciks }}
+      INPUT_MONTHS: ${{ inputs.months }}
+    steps:
+      - name: Require CMBS_CONTACT
+        run: |
+          if [ -z "$CMBS_CONTACT" ]; then
+            echo "::error::CMBS_CONTACT secret is empty. Set it to '<name> <contact-email>' (Settings -> Secrets and variables -> Actions)."
+            exit 1
+          fi
+
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install package
+        run: python -m pip install --upgrade pip && pip install -e .
+
+      - name: Validate contact format
+        run: python -m cmbs_distress check-contact
+
+      - name: Discover ABS-EE filers
+        if: ${{ inputs.query != '' }}
+        run: python -m cmbs_distress discover --query "$INPUT_QUERY" --out data/raw/
+
+      - name: Fetch EX-102 files
+        if: ${{ inputs.ciks != '' }}
+        run: |
+          args=()
+          IFS=',' read -ra ciks <<< "$INPUT_CIKS"
+          for c in "${ciks[@]}"; do args+=(--cik "$(echo "$c" | tr -d '[:space:]')"); done
+          python -m cmbs_distress fetch "${args[@]}" --months "$INPUT_MONTHS" --out data/raw/
+
+      - name: Build throwaway dashboard from the fetched files
+        if: ${{ inputs.ciks != '' }}
+        continue-on-error: true
+        run: |
+          mkdir -p out
+          python -m cmbs_distress build -i data/raw/*.xml -o out/index.html
+
+      - name: Upload raw files and output
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: live-ingest-${{ github.run_id }}
+          path: |
+            data/raw/
+            out/
+          if-no-files-found: ignore
+          retention-days: 14
