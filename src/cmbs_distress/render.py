@@ -17,7 +17,7 @@ from .longitudinal import TIER_LABELS, TIER_RANK
 from .parser import ParseResult
 
 BADGE = (
-    "Fixture-proven v0.2 longitudinal prototype \u2014 configure CMBS_CONTACT in Actions for live SEC ABS-EE ingestion"
+    "Fixture-proven v0.2 longitudinal prototype \u2014 synthetic data; a live-ingest workflow exists but has not been run on real filings"
 )
 
 OFFICE_COLOR = "#1f3a5f"
@@ -1104,7 +1104,7 @@ def render_html(
 <tr><td>Parser, snapshot analytics, longitudinal migration/velocity, and this page reproduce the synthetic fixtures exactly</td><td>fixture-proven</td></tr>
 <tr><td>XML labels (including <code>paymentStatusLoanCode</code> &amp; <code>originationDate</code>) match live EX-102 filings</td><td>unverified</td></tr>
 <tr><td>Numbers on this page describe any real trust</td><td>no \u2014 the inputs are synthetic</td></tr>
-<tr><td>Live ingestion from SEC EDGAR</td><td>unverified (needs <code>CMBS_CONTACT</code>)</td></tr>
+<tr><td>Live ingestion from SEC EDGAR</td><td>unverified (fetch commands and a dispatch-only workflow exist and are tested offline; no live run yet, and it needs the <code>CMBS_CONTACT</code> secret)</td></tr>
 </tbody></table>
 <h3 style="margin-top:12px">Parse notes</h3><ul class="notes">{notes}</ul></div>
 </section>

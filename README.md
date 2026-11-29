@@ -2,7 +2,7 @@
 
 Loan-level SEC Form ABS-EE (CMBS) XML parser, longitudinal multi-filing distress analytics, and self-contained static GitHub Pages dashboard tracking appraisal-reduction haircuts, monthly credit migration, appraisal velocity, the 2026–2028 maturity wall, and distress buckets (DSCR < 1.00x, occupancy < 75%, special servicing, 30+d delinquency) across metros, property types, origination vintages, and maturity cohorts.
 
-> **Status (v0.2):** **Fixture-proven v0.2 longitudinal prototype** — all metrics currently rendered in [`docs/index.html`](docs/index.html) come from two dated synthetic 16-loan SEC ABS-EE CMBS XML fixtures (`tests/fixtures/synthetic_cmbs_absee.xml` dated `2026-10-15` and `tests/fixtures/synthetic_cmbs_absee_2026_10.xml` dated `2026-11-15`). Configure the `CMBS_CONTACT` repository secret in GitHub Actions to enable live SEC EDGAR ABS-EE ingestion.
+> **Status (v0.2):** **Fixture-proven v0.2 longitudinal prototype** — all metrics currently rendered in [`docs/index.html`](docs/index.html) come from two dated synthetic 16-loan SEC ABS-EE CMBS XML fixtures (`tests/fixtures/synthetic_cmbs_absee.xml` dated `2026-10-15` and `tests/fixtures/synthetic_cmbs_absee_2026_10.xml` dated `2026-11-15`). CI validates a configured `CMBS_CONTACT` contact's syntax and rebuilds the fixture dashboard; it does not fetch anything. Live retrieval is the separate dispatch-only `live-ingest` workflow, which needs the secret and has **not yet been run on real filings** (unverified).
 
 ## Evidence Discipline
 
@@ -59,22 +59,28 @@ python -m cmbs_distress build
 python -m cmbs_distress build --check
 ```
 
-## Configuring Live SEC EDGAR Ingestion
+## Configuring live ingestion
 
-SEC EDGAR fair-access guidelines require every automated request to declare a contact in the `User-Agent` header in `"<name> <contact-email>"` format (never a URL inside parentheses).
+Live fetching runs on a GitHub Actions runner through the manual `live-ingest` workflow. It is **fixture-proven offline** (fake HTTP getter, retry/backoff, EX-102 selection) and **unverified on real filings**: the EX-102 choice (largest `.xml` without `103` in its name) and the full-text search response shape are borrowed or from memory until a first live run.
+
+SEC EDGAR fair-access rules require every automated request to declare a contact in the `User-Agent` header in `"<name> <contact-email>"` format (never a URL or parentheses). The code paces requests at no less than 0.25 s and retries 429/5xx responses, honouring `Retry-After`.
 
 1. Add a GitHub Actions secret named `CMBS_CONTACT`, e.g.:
    ```text
    cmbs-office-distress maintainer@example.com
    ```
-2. Validate locally without making any network call:
+   (`gh secret set CMBS_CONTACT -R <owner>/cmbs-office-distress`, then paste the value.)
+2. Validate the format without any network call:
    ```bash
    CMBS_CONTACT="cmbs-office-distress maintainer@example.com" python -m cmbs_distress check-contact
    ```
-3. Download two or more monthly EX-102 XML filings using `cmbs_distress.ingest` and pass them to:
+3. Find issuing entities, then fetch recent filings (one EDGAR job at a time):
    ```bash
-   python -m cmbs_distress build -i path/to/month1.xml path/to/month2.xml -o docs/index.html
+   gh workflow run live-ingest.yml -f query="<trust name phrase>"
+   gh workflow run live-ingest.yml -f ciks="<CIK1>,<CIK2>" -f months=3
    ```
+   The run uploads `data/raw/` (EX-102 XML plus `manifest.json` with URL, size and SHA-256) and a throwaway `out/index.html` as a 14-day artifact. It never commits, and `data/raw/` is git-ignored.
+4. The same commands work locally with `CMBS_CONTACT` exported (`python -m cmbs_distress discover --query "..."`, `python -m cmbs_distress fetch --cik <CIK> --months 3 --out data/raw/`). Tests never call them live.
 
 ## Repository Layout
 
@@ -98,10 +104,12 @@ SEC EDGAR fair-access guidelines require every automated request to declare a co
 │   ├── test_longitudinal.py
 │   ├── test_render.py
 │   ├── test_ingest.py
+│   ├── test_fetch.py
 │   ├── test_cli.py
 │   └── test_no_leaks.py
 ├── docs/index.html
 ├── .github/workflows/ci.yml
+├── .github/workflows/live-ingest.yml
 ├── CLAUDE.md
 └── HANDOFF.md
 ```

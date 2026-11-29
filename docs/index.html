@@ -50,7 +50,7 @@ code{background:#eef2f6;padding:1px 5px;border-radius:4px;font-size:12.5px}
 <header><div class="wrap">
 <h1>CMBS Office Distress Monitor</h1>
 <p>Loan-level SEC Form ABS-EE (CMBS) asset data → appraisal haircuts, monthly credit migration, the 2026–2028 maturity wall, and distress by metro × property type. Reporting period end: <b>2026-11-15</b> (tracking 2 filings: <b>2026-10-15</b> → <b>2026-11-15</b>).</p>
-<span class="badge" id="evidence-badge">Fixture-proven v0.2 longitudinal prototype — configure CMBS_CONTACT in Actions for live SEC ABS-EE ingestion</span>
+<span class="badge" id="evidence-badge">Fixture-proven v0.2 longitudinal prototype — synthetic data; a live-ingest workflow exists but has not been run on real filings</span>
 </div></header>
 <main class="wrap">
 <section><div class="kpis"><div class="kpi"><div class="l">Current balance</div><div class="v">$618.0M</div><div class="s">16 loans · office 64.4%</div></div><div class="kpi"><div class="l">2026–2028 maturity wall</div><div class="v">68.3%</div><div class="s">$422.0M across 11 loans</div></div><div class="kpi"><div class="l">Office appraisal haircut</div><div class="v">39.5%</div><div class="s">pool 26.2% · 1 loans lack an appraisal pair</div></div><div class="kpi"><div class="l">Special servicing</div><div class="v">56.0%</div><div class="s">$346.0M · 8 loans</div></div><div class="kpi"><div class="l">DSCR &lt; 1.00x</div><div class="v">60.5%</div><div class="s">8 loans · office wtd DSCR 0.88x</div></div><div class="kpi"><div class="l">Realized losses</div><div class="v">$23.2M</div><div class="s">office $14.5M</div></div></div></section>
@@ -124,7 +124,7 @@ code{background:#eef2f6;padding:1px 5px;border-radius:4px;font-size:12.5px}
 <tr><td>Parser, snapshot analytics, longitudinal migration/velocity, and this page reproduce the synthetic fixtures exactly</td><td>fixture-proven</td></tr>
 <tr><td>XML labels (including <code>paymentStatusLoanCode</code> &amp; <code>originationDate</code>) match live EX-102 filings</td><td>unverified</td></tr>
 <tr><td>Numbers on this page describe any real trust</td><td>no — the inputs are synthetic</td></tr>
-<tr><td>Live ingestion from SEC EDGAR</td><td>unverified (needs <code>CMBS_CONTACT</code>)</td></tr>
+<tr><td>Live ingestion from SEC EDGAR</td><td>unverified (fetch commands and a dispatch-only workflow exist and are tested offline; no live run yet, and it needs the <code>CMBS_CONTACT</code> secret)</td></tr>
 </tbody></table>
 <h3 style="margin-top:12px">Parse notes</h3><ul class="notes"><li>LN-009: occupancy reported on a 0-100 scale, rescaled to a fraction</li><li>LN-009: 2 property blocks; first property&#x27;s fields used</li></ul></div>
 </section>
