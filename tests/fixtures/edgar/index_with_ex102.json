@@ -1,0 +1,27 @@
+{
+  "directory": {
+    "name": "/Archives/edgar/data/1234567/000123456726000030",
+    "item": [
+      {
+        "name": "0001234567-26-000030-index.htm",
+        "size": ""
+      },
+      {
+        "name": "ex102_assetdata.xml",
+        "size": "2048"
+      },
+      {
+        "name": "ex103_assetdata.xml",
+        "size": "9999"
+      },
+      {
+        "name": "ex102_small.xml",
+        "size": "512"
+      },
+      {
+        "name": "primary_doc.xml",
+        "size": "300"
+      }
+    ]
+  }
+}

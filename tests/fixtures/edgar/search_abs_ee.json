@@ -1,0 +1,38 @@
+{
+  "hits": {
+    "hits": [
+      {
+        "_source": {
+          "ciks": [
+            "0001234567"
+          ],
+          "display_names": [
+            "Example Mortgage Trust 2026-C1  (CIK 0001234567)"
+          ]
+        }
+      },
+      {
+        "_source": {
+          "ciks": [
+            "0001234567"
+          ],
+          "display_names": [
+            "Example Mortgage Trust 2026-C1  (CIK 0001234567)"
+          ]
+        }
+      },
+      {
+        "_source": {
+          "ciks": [
+            "0007654321",
+            "0001111111"
+          ],
+          "display_names": [
+            "Sample Depositor LLC  (CIK 0007654321)",
+            "Sample Trust 2025-B5  (CIK 0001111111)"
+          ]
+        }
+      }
+    ]
+  }
+}

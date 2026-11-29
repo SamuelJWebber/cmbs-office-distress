@@ -8,8 +8,10 @@ import sys
 from pathlib import Path
 from typing import Sequence
 
+from .ingest import Getter
+
 from .analytics import summarize
-from .ingest import resolve_user_agent
+from .ingest import fetch_bytes, fetch_trust_filings, resolve_user_agent, search_abs_ee
 from .longitudinal import compare_tapes, load_dated_tapes
 from .parser import ParseResult, parse_files
 from .render import (
@@ -98,6 +100,21 @@ def _build_parser() -> argparse.ArgumentParser:
         help="Validate CMBS_CONTACT User-Agent format without making any network call.",
     )
     chk.add_argument("--contact", default=None, help="Override CMBS_CONTACT for validation.")
+
+    disc = sub.add_parser(
+        "discover",
+        help="Search EDGAR full text for ABS-EE filers (live; needs CMBS_CONTACT). Run on a runner.",
+    )
+    disc.add_argument("--query", required=True, help='Search phrase, e.g. "Benchmark Mortgage Trust".')
+    disc.add_argument("--out", default="data/raw/", help="Directory for the saved raw response.")
+
+    fe = sub.add_parser(
+        "fetch",
+        help="Fetch recent ABS-EE EX-102 XML for trust CIK(s) (live; needs CMBS_CONTACT). Run on a runner.",
+    )
+    fe.add_argument("--cik", action="append", required=True, help="Issuing-entity CIK; repeat for several.")
+    fe.add_argument("--months", type=int, default=3, help="Most recent ABS-EE filings per CIK (default 3).")
+    fe.add_argument("--out", default="data/raw/", help="Output directory (default data/raw/, git-ignored).")
 
     return p
 
@@ -234,7 +251,43 @@ def cmd_check_contact(args: argparse.Namespace) -> int:
     return 0
 
 
-def main(argv: Sequence[str] | None = None) -> int:
+def _live_getter() -> "Getter":
+    ua = resolve_user_agent()  # validates CMBS_CONTACT; raises ValueError if unset/malformed
+    return lambda url: fetch_bytes(url, user_agent=ua)
+
+
+def cmd_discover(args: argparse.Namespace, getter=None) -> int:
+    try:
+        getter = getter or _live_getter()
+        entities, raw = search_abs_ee(args.query, getter)
+    except (ValueError, OSError) as exc:
+        print(f"ERROR: {exc}", file=sys.stderr)
+        return 1
+    out = Path(args.out)
+    out.mkdir(parents=True, exist_ok=True)
+    (out / "discover_response.json").write_bytes(raw)
+    for cik, name in entities:
+        print(f"{cik}\t{name}")
+    print(f"{len(entities)} ABS-EE filer(s); raw response saved to {out / 'discover_response.json'}")
+    return 0
+
+
+def cmd_fetch(args: argparse.Namespace, getter=None) -> int:
+    if args.months < 1:
+        print("ERROR: --months must be >= 1", file=sys.stderr)
+        return 1
+    try:
+        getter = getter or _live_getter()
+        entries = fetch_trust_filings(args.cik, args.months, args.out, getter)
+    except (ValueError, OSError) as exc:
+        print(f"ERROR: {exc}", file=sys.stderr)
+        return 1
+    got = sum(1 for e in entries if e["file"])
+    print(f"Fetched {got} EX-102 file(s) from {len(entries)} filing(s); manifest at {Path(args.out) / 'manifest.json'}")
+    return 0 if got else 1
+
+
+def main(argv: Sequence[str] | None = None, getter=None) -> int:
     args = _build_parser().parse_args(argv)
     if args.cmd == "build":
         return cmd_build(args)
@@ -244,6 +297,10 @@ def main(argv: Sequence[str] | None = None) -> int:
         return cmd_compare(args)
     if args.cmd == "check-contact":
         return cmd_check_contact(args)
+    if args.cmd == "discover":
+        return cmd_discover(args, getter)
+    if args.cmd == "fetch":
+        return cmd_fetch(args, getter)
     return 2
 
 
