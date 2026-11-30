@@ -1,6 +1,6 @@
 # HANDOFF.md
 
-Rewritten 2026-11-30 on branch `claude/r2-refi-risk` (WO-R2-STRUCTURED-CREDIT-4), branched from `main` at `b33697f`. **Not merged to `main`.**
+Rewritten 2026-11-30 on branch `claude/r2-refi-risk` (WO-R2-STRUCTURED-CREDIT-4), branched from `main` at `b33697f`. **Fast-forwarded into `main` on 2026-11-30 with Sam's yes in the session.**
 
 ## Status
 
@@ -48,7 +48,6 @@ Trusts A (Nov 2026 tape) + B: 20 notes -> 19 loans. Due to refinance by 2028: of
 
 ## Waiting on Sam
 
-- Merge `claude/r2-refi-risk` to `main` (recommended), or leave it.
 - `CMBS_CONTACT` secret, for the live validation above.
 - PR #1 (Codex): close (recommended) or merge, as before.
 - Pages stays off while the page is synthetic.
