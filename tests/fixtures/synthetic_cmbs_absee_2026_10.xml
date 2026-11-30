@@ -16,6 +16,8 @@
     <maturityDate>2026-09-01</maturityDate>
     <currentEndingScheduledBalanceAmount>80000000</currentEndingScheduledBalanceAmount>
     <paymentStatusLoanCode>5</paymentStatusLoanCode>
+    <reportPeriodInterestRatePercentage>0.0425</reportPeriodInterestRatePercentage>
+    <interestOnlyIndicator>true</interestOnlyIndicator>
     <specialServicerTransferDate>2025-11-12</specialServicerTransferDate>
     <property>
       <propertyName>Midtown West Tower</propertyName>
@@ -27,6 +29,11 @@
       <mostRecentValuationAmount>70000000</mostRecentValuationAmount>
       <mostRecentDebtServiceCoverageNetOperatingIncomePercentage>0.81</mostRecentDebtServiceCoverageNetOperatingIncomePercentage>
       <mostRecentPhysicalOccupancyPercentage>0.61</mostRecentPhysicalOccupancyPercentage>
+      <mostRecentNetOperatingIncomeAmount>4800000</mostRecentNetOperatingIncomeAmount>
+      <netOperatingIncomeSecuritizationAmount>9100000</netOperatingIncomeSecuritizationAmount>
+      <mostRecentFinancialsEndDate>2026-06-30</mostRecentFinancialsEndDate>
+      <mostRecentValuationDate>2026-09-15</mostRecentValuationDate>
+      <valuationSecuritizationDate>2016-07-01</valuationSecuritizationDate>
     </property>
   </assets>
 
@@ -38,6 +45,9 @@
     <currentEndingScheduledBalanceAmount>55000000</currentEndingScheduledBalanceAmount>
     <!-- New delinquency transition (0 -> 1) + new special-servicing transfer + DSCR/Occ breach -->
     <paymentStatusLoanCode>1</paymentStatusLoanCode>
+    <reportPeriodInterestRatePercentage>0.0410</reportPeriodInterestRatePercentage>
+    <interestOnlyIndicator>true</interestOnlyIndicator>
+    <loanStructureCode>PP</loanStructureCode>
     <specialServicerTransferDate>2026-10-28</specialServicerTransferDate>
     <property>
       <propertyName>Sixth Avenue Exchange</propertyName>
@@ -49,6 +59,11 @@
       <mostRecentValuationAmount>66500000</mostRecentValuationAmount>
       <mostRecentDebtServiceCoverageNetOperatingIncomePercentage>0.91</mostRecentDebtServiceCoverageNetOperatingIncomePercentage>
       <mostRecentPhysicalOccupancyPercentage>0.71</mostRecentPhysicalOccupancyPercentage>
+      <mostRecentNetOperatingIncomeAmount>6300000</mostRecentNetOperatingIncomeAmount>
+      <netOperatingIncomeSecuritizationAmount>7600000</netOperatingIncomeSecuritizationAmount>
+      <mostRecentFinancialsEndDate>2026-06-30</mostRecentFinancialsEndDate>
+      <mostRecentValuationDate>2026-10-20</mostRecentValuationDate>
+      <valuationSecuritizationDate>2017-04-01</valuationSecuritizationDate>
     </property>
   </assets>
 
@@ -59,6 +74,8 @@
     <maturityDate>2030-03-01</maturityDate>
     <currentEndingScheduledBalanceAmount>45000000</currentEndingScheduledBalanceAmount>
     <paymentStatusLoanCode>0</paymentStatusLoanCode>
+    <reportPeriodInterestRatePercentage>0.0390</reportPeriodInterestRatePercentage>
+    <interestOnlyIndicator>false</interestOnlyIndicator>
     <property>
       <propertyName>Brooklyn Heights Residences</propertyName>
       <propertyTypeCode>MF</propertyTypeCode>
@@ -68,6 +85,11 @@
       <mostRecentValuationAmount>77000000</mostRecentValuationAmount>
       <mostRecentDebtServiceCoverageNetOperatingIncomePercentage>1.63</mostRecentDebtServiceCoverageNetOperatingIncomePercentage>
       <mostRecentPhysicalOccupancyPercentage>0.96</mostRecentPhysicalOccupancyPercentage>
+      <mostRecentNetOperatingIncomeAmount>4400000</mostRecentNetOperatingIncomeAmount>
+      <netOperatingIncomeSecuritizationAmount>3900000</netOperatingIncomeSecuritizationAmount>
+      <mostRecentFinancialsEndDate>2026-06-30</mostRecentFinancialsEndDate>
+      <mostRecentValuationDate>2025-08-31</mostRecentValuationDate>
+      <valuationSecuritizationDate>2020-01-15</valuationSecuritizationDate>
     </property>
   </assets>
 
@@ -79,6 +101,10 @@
     <currentEndingScheduledBalanceAmount>65000000</currentEndingScheduledBalanceAmount>
     <!-- Rolled 90+d (3) -> Non-Performing Matured Balloon (5) after 2026-11-01 maturity -->
     <paymentStatusLoanCode>5</paymentStatusLoanCode>
+    <reportPeriodInterestRatePercentage>0.0395</reportPeriodInterestRatePercentage>
+    <interestOnlyIndicator>false</interestOnlyIndicator>
+    <modificationCode>10</modificationCode>
+    <lastModificationDate>2026-10-25</lastModificationDate>
     <specialServicerTransferDate>04-18-2025</specialServicerTransferDate>
     <property>
       <propertyName>Market Street Center</propertyName>
@@ -90,6 +116,11 @@
       <mostRecentValuationAmount>45600000</mostRecentValuationAmount>
       <mostRecentDebtServiceCoverageNetOperatingIncomePercentage>0.66</mostRecentDebtServiceCoverageNetOperatingIncomePercentage>
       <mostRecentPhysicalOccupancyPercentage>0.48</mostRecentPhysicalOccupancyPercentage>
+      <mostRecentNetOperatingIncomeAmount>3250000</mostRecentNetOperatingIncomeAmount>
+      <netOperatingIncomeSecuritizationAmount>8000000</netOperatingIncomeSecuritizationAmount>
+      <mostRecentFinancialsEndDate>2025-03-31</mostRecentFinancialsEndDate>
+      <mostRecentValuationDate>2026-05-10</mostRecentValuationDate>
+      <valuationSecuritizationDate>2016-09-01</valuationSecuritizationDate>
     </property>
   </assets>
 
@@ -101,6 +132,8 @@
     <!-- Already liquidated in Period 1: balance remains 0 and cumulative loss unchanged -->
     <currentEndingScheduledBalanceAmount>0</currentEndingScheduledBalanceAmount>
     <paymentStatusLoanCode>3</paymentStatusLoanCode>
+    <reportPeriodInterestRatePercentage>0.0450</reportPeriodInterestRatePercentage>
+    <interestOnlyIndicator>false</interestOnlyIndicator>
     <specialServicerTransferDate>2024-08-05</specialServicerTransferDate>
     <realizedLossToTrustAmount>14500000</realizedLossToTrustAmount>
     <property>
@@ -112,6 +145,11 @@
       <mostRecentValuationAmount>22000000</mostRecentValuationAmount>
       <mostRecentDebtServiceCoverageNetOperatingIncomePercentage>0.40</mostRecentDebtServiceCoverageNetOperatingIncomePercentage>
       <mostRecentPhysicalOccupancyPercentage>0.35</mostRecentPhysicalOccupancyPercentage>
+      <mostRecentNetOperatingIncomeAmount>900000</mostRecentNetOperatingIncomeAmount>
+      <netOperatingIncomeSecuritizationAmount>3600000</netOperatingIncomeSecuritizationAmount>
+      <mostRecentFinancialsEndDate>2024-12-31</mostRecentFinancialsEndDate>
+      <mostRecentValuationDate>2025-06-30</mostRecentValuationDate>
+      <valuationSecuritizationDate>2016-02-01</valuationSecuritizationDate>
     </property>
   </assets>
 
@@ -123,6 +161,8 @@
     <currentEndingScheduledBalanceAmount>28000000</currentEndingScheduledBalanceAmount>
     <!-- New delinquency transition (0 -> 1) while remaining at master servicer -->
     <paymentStatusLoanCode>1</paymentStatusLoanCode>
+    <reportPeriodInterestRatePercentage>4.80</reportPeriodInterestRatePercentage>
+    <interestOnlyIndicator>false</interestOnlyIndicator>
     <property>
       <propertyName>Bayview Promenade</propertyName>
       <propertyTypeCode>RT</propertyTypeCode>
@@ -132,6 +172,11 @@
       <mostRecentValuationAmount>36000000</mostRecentValuationAmount>
       <mostRecentDebtServiceCoverageNetOperatingIncomePercentage>0.92</mostRecentDebtServiceCoverageNetOperatingIncomePercentage>
       <mostRecentPhysicalOccupancyPercentage>0.76</mostRecentPhysicalOccupancyPercentage>
+      <mostRecentNetOperatingIncomeAmount>2600000</mostRecentNetOperatingIncomeAmount>
+      <netOperatingIncomeSecuritizationAmount>3100000</netOperatingIncomeSecuritizationAmount>
+      <mostRecentFinancialsEndDate>2025-12-31</mostRecentFinancialsEndDate>
+      <mostRecentValuationDate>2024-03-01</mostRecentValuationDate>
+      <valuationSecuritizationDate>2018-01-15</valuationSecuritizationDate>
     </property>
   </assets>
 
@@ -143,6 +188,10 @@
     <currentEndingScheduledBalanceAmount>60000000</currentEndingScheduledBalanceAmount>
     <!-- Rolled 60-89d (2) -> 90+d (3) -->
     <paymentStatusLoanCode>3</paymentStatusLoanCode>
+    <reportPeriodInterestRatePercentage>0.0440</reportPeriodInterestRatePercentage>
+    <interestOnlyIndicator>true</interestOnlyIndicator>
+    <modificationCode>5</modificationCode>
+    <lastModificationDate>2026-03-01</lastModificationDate>
     <specialServicerTransferDate>2025-07-22</specialServicerTransferDate>
     <property>
       <propertyName>South Wacker Plaza</propertyName>
@@ -154,6 +203,11 @@
       <mostRecentValuationAmount>53000000</mostRecentValuationAmount>
       <mostRecentDebtServiceCoverageNetOperatingIncomePercentage>0.84</mostRecentDebtServiceCoverageNetOperatingIncomePercentage>
       <mostRecentPhysicalOccupancyPercentage>0.59</mostRecentPhysicalOccupancyPercentage>
+      <mostRecentNetOperatingIncomeAmount>3900000</mostRecentNetOperatingIncomeAmount>
+      <netOperatingIncomeSecuritizationAmount>6800000</netOperatingIncomeSecuritizationAmount>
+      <mostRecentFinancialsEndDate>2026-03-31</mostRecentFinancialsEndDate>
+      <mostRecentValuationDate>2026-04-30</mostRecentValuationDate>
+      <valuationSecuritizationDate>2017-07-01</valuationSecuritizationDate>
     </property>
   </assets>
 
@@ -165,6 +219,8 @@
     <!-- Liquidated in Period 2: $22.0M -> $0, cumulative loss $1.2M -> $8.7M (+$7.5M incremental loss) -->
     <currentEndingScheduledBalanceAmount>0</currentEndingScheduledBalanceAmount>
     <paymentStatusLoanCode>3</paymentStatusLoanCode>
+    <reportPeriodInterestRatePercentage>0.0470</reportPeriodInterestRatePercentage>
+    <interestOnlyIndicator>false</interestOnlyIndicator>
     <specialServicerTransferDate>2026-02-10</specialServicerTransferDate>
     <realizedLossToTrustAmount>8700000</realizedLossToTrustAmount>
     <property>
@@ -176,6 +232,11 @@
       <mostRecentValuationAmount>28000000</mostRecentValuationAmount>
       <mostRecentDebtServiceCoverageNetOperatingIncomePercentage>1.05</mostRecentDebtServiceCoverageNetOperatingIncomePercentage>
       <mostRecentPhysicalOccupancyPercentage>0.70</mostRecentPhysicalOccupancyPercentage>
+      <mostRecentNetOperatingIncomeAmount>1800000</mostRecentNetOperatingIncomeAmount>
+      <netOperatingIncomeSecuritizationAmount>2400000</netOperatingIncomeSecuritizationAmount>
+      <mostRecentFinancialsEndDate>2025-12-31</mostRecentFinancialsEndDate>
+      <mostRecentValuationDate>2026-01-31</mostRecentValuationDate>
+      <valuationSecuritizationDate>2017-02-01</valuationSecuritizationDate>
     </property>
   </assets>
 
@@ -186,6 +247,8 @@
     <maturityDate>2031-05-01</maturityDate>
     <currentEndingScheduledBalanceAmount>40000000</currentEndingScheduledBalanceAmount>
     <paymentStatusLoanCode>0</paymentStatusLoanCode>
+    <reportPeriodInterestRatePercentage>0.0380</reportPeriodInterestRatePercentage>
+    <interestOnlyIndicator>false</interestOnlyIndicator>
     <property>
       <propertyName>O'Hare Logistics Park</propertyName>
       <propertyTypeCode>IN</propertyTypeCode>
@@ -197,12 +260,19 @@
       <mostRecentDebtServiceCoverageNetOperatingIncomePercentage>1.98</mostRecentDebtServiceCoverageNetOperatingIncomePercentage>
       <!-- Preserves 0-100 scale edge case across periods -->
       <mostRecentPhysicalOccupancyPercentage>97.0</mostRecentPhysicalOccupancyPercentage>
+      <mostRecentNetOperatingIncomeAmount>3100000</mostRecentNetOperatingIncomeAmount>
+      <netOperatingIncomeSecuritizationAmount>2900000</netOperatingIncomeSecuritizationAmount>
+      <mostRecentFinancialsEndDate>2026-06-30</mostRecentFinancialsEndDate>
+      <mostRecentValuationDate>2026-09-30</mostRecentValuationDate>
+      <valuationSecuritizationDate>2021-04-01</valuationSecuritizationDate>
     </property>
     <property>
       <propertyName>O'Hare Logistics Park Phase II</propertyName>
       <propertyTypeCode>IN</propertyTypeCode>
       <propertyCity>Evanston</propertyCity>
       <propertyState>IL</propertyState>
+      <mostRecentNetOperatingIncomeAmount>900000</mostRecentNetOperatingIncomeAmount>
+      <netOperatingIncomeSecuritizationAmount>800000</netOperatingIncomeSecuritizationAmount>
     </property>
   </assets>
 
@@ -214,6 +284,8 @@
     <currentEndingScheduledBalanceAmount>38000000</currentEndingScheduledBalanceAmount>
     <!-- Imminent-default special-servicing transfer (remains Current 0) + DSCR breach 1.18 -> 0.94 -->
     <paymentStatusLoanCode>0</paymentStatusLoanCode>
+    <reportPeriodInterestRatePercentage>0.0465</reportPeriodInterestRatePercentage>
+    <interestOnlyIndicator>false</interestOnlyIndicator>
     <specialServicerTransferDate>2026-11-04</specialServicerTransferDate>
     <property>
       <propertyName>Uptown Crescent</propertyName>
@@ -225,6 +297,11 @@
       <mostRecentValuationAmount>48000000</mostRecentValuationAmount>
       <mostRecentDebtServiceCoverageNetOperatingIncomePercentage>0.94</mostRecentDebtServiceCoverageNetOperatingIncomePercentage>
       <mostRecentPhysicalOccupancyPercentage>0.68</mostRecentPhysicalOccupancyPercentage>
+      <mostRecentNetOperatingIncomeAmount>3610000</mostRecentNetOperatingIncomeAmount>
+      <netOperatingIncomeSecuritizationAmount>4500000</netOperatingIncomeSecuritizationAmount>
+      <mostRecentFinancialsEndDate>2026-06-30</mostRecentFinancialsEndDate>
+      <mostRecentValuationDate>2026-08-31</mostRecentValuationDate>
+      <valuationSecuritizationDate>2018-08-01</valuationSecuritizationDate>
     </property>
   </assets>
 
@@ -235,6 +312,8 @@
     <maturityDate>2029-11-01</maturityDate>
     <currentEndingScheduledBalanceAmount>34000000</currentEndingScheduledBalanceAmount>
     <paymentStatusLoanCode>0</paymentStatusLoanCode>
+    <reportPeriodInterestRatePercentage>0.0400</reportPeriodInterestRatePercentage>
+    <interestOnlyIndicator>false</interestOnlyIndicator>
     <property>
       <propertyName>DFW Freight Hub</propertyName>
       <propertyTypeCode>IN</propertyTypeCode>
@@ -244,6 +323,11 @@
       <mostRecentValuationAmount>57200000</mostRecentValuationAmount>
       <mostRecentDebtServiceCoverageNetOperatingIncomePercentage>1.86</mostRecentDebtServiceCoverageNetOperatingIncomePercentage>
       <mostRecentPhysicalOccupancyPercentage>0.94</mostRecentPhysicalOccupancyPercentage>
+      <mostRecentNetOperatingIncomeAmount>3900000</mostRecentNetOperatingIncomeAmount>
+      <netOperatingIncomeSecuritizationAmount>3500000</netOperatingIncomeSecuritizationAmount>
+      <mostRecentFinancialsEndDate>2026-06-30</mostRecentFinancialsEndDate>
+      <mostRecentValuationDate>2025-10-31</mostRecentValuationDate>
+      <valuationSecuritizationDate>2019-10-01</valuationSecuritizationDate>
     </property>
   </assets>
 
@@ -254,6 +338,8 @@
     <maturityDate>2028-05-01</maturityDate>
     <currentEndingScheduledBalanceAmount>30000000</currentEndingScheduledBalanceAmount>
     <paymentStatusLoanCode>0</paymentStatusLoanCode>
+    <reportPeriodInterestRatePercentage>0.0450</reportPeriodInterestRatePercentage>
+    <interestOnlyIndicator>false</interestOnlyIndicator>
     <property>
       <propertyName>Oak Lawn Terrace</propertyName>
       <propertyTypeCode>MF</propertyTypeCode>
@@ -264,6 +350,11 @@
       <!-- Migrates Healthy -> Watch (DSCR 1.32 -> 1.21) -->
       <mostRecentDebtServiceCoverageNetOperatingIncomePercentage>1.21</mostRecentDebtServiceCoverageNetOperatingIncomePercentage>
       <mostRecentPhysicalOccupancyPercentage>0.86</mostRecentPhysicalOccupancyPercentage>
+      <mostRecentNetOperatingIncomeAmount>3300000</mostRecentNetOperatingIncomeAmount>
+      <netOperatingIncomeSecuritizationAmount>3400000</netOperatingIncomeSecuritizationAmount>
+      <mostRecentFinancialsEndDate>2026-06-30</mostRecentFinancialsEndDate>
+      <mostRecentValuationDate>2025-11-30</mostRecentValuationDate>
+      <valuationSecuritizationDate>2018-04-01</valuationSecuritizationDate>
     </property>
   </assets>
 
@@ -275,6 +366,11 @@
     <currentEndingScheduledBalanceAmount>48000000</currentEndingScheduledBalanceAmount>
     <!-- Rolled 30-59d (1) -> 60-89d (2) -->
     <paymentStatusLoanCode>2</paymentStatusLoanCode>
+    <reportPeriodInterestRatePercentage>0.0430</reportPeriodInterestRatePercentage>
+    <interestOnlyIndicator>true</interestOnlyIndicator>
+    <modificationCode>1</modificationCode>
+    <lastModificationDate>2026-06-01</lastModificationDate>
+    <postModificationMaturityDate>2028-10-01</postModificationMaturityDate>
     <specialServicerTransferDate>2026-01-15</specialServicerTransferDate>
     <property>
       <propertyName>Back Bay Commerce</propertyName>
@@ -285,6 +381,11 @@
       <mostRecentValuationAmount>57400000</mostRecentValuationAmount>
       <mostRecentDebtServiceCoverageNetOperatingIncomePercentage>0.89</mostRecentDebtServiceCoverageNetOperatingIncomePercentage>
       <mostRecentPhysicalOccupancyPercentage>0.71</mostRecentPhysicalOccupancyPercentage>
+      <mostRecentNetOperatingIncomeAmount>4560000</mostRecentNetOperatingIncomeAmount>
+      <netOperatingIncomeSecuritizationAmount>5900000</netOperatingIncomeSecuritizationAmount>
+      <mostRecentFinancialsEndDate>2025-06-30</mostRecentFinancialsEndDate>
+      <mostRecentValuationDate>2025-12-15</mostRecentValuationDate>
+      <valuationSecuritizationDate>2017-09-01</valuationSecuritizationDate>
     </property>
   </assets>
 
@@ -295,6 +396,9 @@
     <maturityDate>2030-07-01</maturityDate>
     <currentEndingScheduledBalanceAmount>52000000</currentEndingScheduledBalanceAmount>
     <paymentStatusLoanCode>0</paymentStatusLoanCode>
+    <reportPeriodInterestRatePercentage>0.0365</reportPeriodInterestRatePercentage>
+    <interestOnlyIndicator>false</interestOnlyIndicator>
+    <hyperAmortizingDate>2027-07-01</hyperAmortizingDate>
     <property>
       <propertyName>Kendall Lab Campus</propertyName>
       <propertyTypeCode>OF</propertyTypeCode>
@@ -305,6 +409,11 @@
       <!-- Migrates Healthy -> Watch (DSCR 1.48 -> 1.19, Occ 0.89 -> 0.82) -->
       <mostRecentDebtServiceCoverageNetOperatingIncomePercentage>1.19</mostRecentDebtServiceCoverageNetOperatingIncomePercentage>
       <mostRecentPhysicalOccupancyPercentage>0.82</mostRecentPhysicalOccupancyPercentage>
+      <mostRecentNetOperatingIncomeAmount>5720000</mostRecentNetOperatingIncomeAmount>
+      <netOperatingIncomeSecuritizationAmount>6100000</netOperatingIncomeSecuritizationAmount>
+      <mostRecentFinancialsEndDate>2026-06-30</mostRecentFinancialsEndDate>
+      <mostRecentValuationDate>2026-01-31</mostRecentValuationDate>
+      <valuationSecuritizationDate>2020-06-01</valuationSecuritizationDate>
     </property>
   </assets>
 
@@ -315,6 +424,7 @@
     <maturityDate>2026-12-01</maturityDate>
     <currentEndingScheduledBalanceAmount>18000000</currentEndingScheduledBalanceAmount>
     <paymentStatusLoanCode>0</paymentStatusLoanCode>
+    <reportPeriodInterestRatePercentage>0.0500</reportPeriodInterestRatePercentage>
     <property>
       <propertyName>Newbury Street Block</propertyName>
       <propertyTypeCode>RT</propertyTypeCode>
@@ -324,6 +434,7 @@
       <mostRecentValuationAmount></mostRecentValuationAmount>
       <!-- Preserves missing appraisal and missing DSCR edge cases -->
       <mostRecentPhysicalOccupancyPercentage>0.83</mostRecentPhysicalOccupancyPercentage>
+      <valuationSecuritizationDate>2016-11-01</valuationSecuritizationDate>
     </property>
   </assets>
 
@@ -334,6 +445,8 @@
     <maturityDate>2029-04-01</maturityDate>
     <currentEndingScheduledBalanceAmount>25000000</currentEndingScheduledBalanceAmount>
     <paymentStatusLoanCode>0</paymentStatusLoanCode>
+    <reportPeriodInterestRatePercentage>0.0420</reportPeriodInterestRatePercentage>
+    <interestOnlyIndicator>false</interestOnlyIndicator>
     <property>
       <propertyName>RiNo Flats</propertyName>
       <propertyTypeCode>MF</propertyTypeCode>
@@ -343,6 +456,11 @@
       <mostRecentValuationAmount>42000000</mostRecentValuationAmount>
       <mostRecentDebtServiceCoverageNetOperatingIncomePercentage>1.41</mostRecentDebtServiceCoverageNetOperatingIncomePercentage>
       <mostRecentPhysicalOccupancyPercentage>0.93</mostRecentPhysicalOccupancyPercentage>
+      <mostRecentNetOperatingIncomeAmount>2700000</mostRecentNetOperatingIncomeAmount>
+      <netOperatingIncomeSecuritizationAmount>2500000</netOperatingIncomeSecuritizationAmount>
+      <mostRecentFinancialsEndDate>2026-06-30</mostRecentFinancialsEndDate>
+      <mostRecentValuationDate>2025-09-30</mostRecentValuationDate>
+      <valuationSecuritizationDate>2019-03-01</valuationSecuritizationDate>
     </property>
   </assets>
 </assetData>

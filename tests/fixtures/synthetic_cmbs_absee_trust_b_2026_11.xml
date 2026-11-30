@@ -1,0 +1,170 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  SYNTHETIC SEC Form ABS-EE (CMBS) fixture for a SECOND trust ("trust B"), reportingPeriodEndDate = 2026-11-15.
+  Purpose: cross-trust analytics (v0.4 refinance-risk work).
+  * TB-01 is the pari passu sister note of trust A's LN-002 (Sixth Avenue Exchange): same property, same
+    maturity, same NOI and valuation; trust B holds a $15.0M note, trust A a $55.0M note. Whole loan $70.0M.
+  * TB-06 is a pari passu note whose sister notes sit in a trust that is NOT loaded.
+  * TB-02, TB-03, TB-04, TB-05 were never re-appraised (mostRecentValuationDate = valuationSecuritizationDate).
+  * TB-02 reports a healthy DSCR from financials 22.5 months old (stale-DSCR case).
+  * TB-04 reports no NOI (missing NOI must give None, not a refinance fail).
+  All loans, properties, valuations and figures are fictional (evidence level: fixture-proven).
+  Element names for the v0.4 fields are unverified against real EX-102 filings.
+-->
+<assetData xmlns="http://www.sec.gov/edgar/document/absee/cmbs/assetdata">
+  <assets>
+    <assetNumber>TB-01</assetNumber>
+    <reportingPeriodEndDate>2026-11-15</reportingPeriodEndDate>
+    <originationDate>2017-05-15</originationDate>
+    <maturityDate>2027-06-01</maturityDate>
+    <currentEndingScheduledBalanceAmount>15000000</currentEndingScheduledBalanceAmount>
+    <paymentStatusLoanCode>1</paymentStatusLoanCode>
+    <specialServicerTransferDate>2026-10-28</specialServicerTransferDate>
+    <reportPeriodInterestRatePercentage>0.0410</reportPeriodInterestRatePercentage>
+    <interestOnlyIndicator>true</interestOnlyIndicator>
+    <loanStructureCode>PP</loanStructureCode>
+    <property>
+      <propertyName>Sixth Avenue Exchange</propertyName>
+      <propertyTypeCode>OF</propertyTypeCode>
+      <propertyCity>New York</propertyCity>
+      <propertyState>NY</propertyState>
+      <valuationSecuritizationAmount>95000000</valuationSecuritizationAmount>
+      <mostRecentValuationAmount>66500000</mostRecentValuationAmount>
+      <mostRecentDebtServiceCoverageNetOperatingIncomePercentage>0.91</mostRecentDebtServiceCoverageNetOperatingIncomePercentage>
+      <mostRecentPhysicalOccupancyPercentage>0.71</mostRecentPhysicalOccupancyPercentage>
+      <mostRecentNetOperatingIncomeAmount>6300000</mostRecentNetOperatingIncomeAmount>
+      <netOperatingIncomeSecuritizationAmount>7600000</netOperatingIncomeSecuritizationAmount>
+      <mostRecentFinancialsEndDate>2026-06-30</mostRecentFinancialsEndDate>
+      <mostRecentValuationDate>2026-10-20</mostRecentValuationDate>
+      <valuationSecuritizationDate>2017-04-01</valuationSecuritizationDate>
+    </property>
+  </assets>
+
+  <assets>
+    <assetNumber>TB-02</assetNumber>
+    <reportingPeriodEndDate>2026-11-15</reportingPeriodEndDate>
+    <originationDate>2017-01-20</originationDate>
+    <maturityDate>2027-02-01</maturityDate>
+    <currentEndingScheduledBalanceAmount>42000000</currentEndingScheduledBalanceAmount>
+    <paymentStatusLoanCode>0</paymentStatusLoanCode>
+    <reportPeriodInterestRatePercentage>0.0435</reportPeriodInterestRatePercentage>
+    <interestOnlyIndicator>false</interestOnlyIndicator>
+    <property>
+      <propertyName>Wacker Commons</propertyName>
+      <propertyTypeCode>OF</propertyTypeCode>
+      <propertyCity>Chicago</propertyCity>
+      <propertyState>IL</propertyState>
+      <valuationSecuritizationAmount>70000000</valuationSecuritizationAmount>
+      <mostRecentValuationAmount>70000000</mostRecentValuationAmount>
+      <mostRecentDebtServiceCoverageNetOperatingIncomePercentage>1.35</mostRecentDebtServiceCoverageNetOperatingIncomePercentage>
+      <mostRecentPhysicalOccupancyPercentage>0.80</mostRecentPhysicalOccupancyPercentage>
+      <mostRecentNetOperatingIncomeAmount>3780000</mostRecentNetOperatingIncomeAmount>
+      <netOperatingIncomeSecuritizationAmount>4900000</netOperatingIncomeSecuritizationAmount>
+      <mostRecentFinancialsEndDate>2024-12-31</mostRecentFinancialsEndDate>
+      <mostRecentValuationDate>2017-01-15</mostRecentValuationDate>
+      <valuationSecuritizationDate>2017-01-15</valuationSecuritizationDate>
+    </property>
+  </assets>
+
+  <assets>
+    <assetNumber>TB-03</assetNumber>
+    <reportingPeriodEndDate>2026-11-15</reportingPeriodEndDate>
+    <originationDate>2018-02-10</originationDate>
+    <maturityDate>2028-03-01</maturityDate>
+    <currentEndingScheduledBalanceAmount>25000000</currentEndingScheduledBalanceAmount>
+    <paymentStatusLoanCode>0</paymentStatusLoanCode>
+    <reportPeriodInterestRatePercentage>0.0445</reportPeriodInterestRatePercentage>
+    <interestOnlyIndicator>false</interestOnlyIndicator>
+    <property>
+      <propertyName>Trinity Logistics Center</propertyName>
+      <propertyTypeCode>IN</propertyTypeCode>
+      <propertyCity>Dallas</propertyCity>
+      <propertyState>TX</propertyState>
+      <valuationSecuritizationAmount>50000000</valuationSecuritizationAmount>
+      <mostRecentValuationAmount>50000000</mostRecentValuationAmount>
+      <mostRecentDebtServiceCoverageNetOperatingIncomePercentage>1.92</mostRecentDebtServiceCoverageNetOperatingIncomePercentage>
+      <mostRecentPhysicalOccupancyPercentage>0.98</mostRecentPhysicalOccupancyPercentage>
+      <mostRecentNetOperatingIncomeAmount>3000000</mostRecentNetOperatingIncomeAmount>
+      <netOperatingIncomeSecuritizationAmount>2700000</netOperatingIncomeSecuritizationAmount>
+      <mostRecentFinancialsEndDate>2026-06-30</mostRecentFinancialsEndDate>
+      <mostRecentValuationDate>2018-01-31</mostRecentValuationDate>
+      <valuationSecuritizationDate>2018-01-31</valuationSecuritizationDate>
+    </property>
+  </assets>
+
+  <assets>
+    <assetNumber>TB-04</assetNumber>
+    <reportingPeriodEndDate>2026-11-15</reportingPeriodEndDate>
+    <originationDate>2016-11-15</originationDate>
+    <maturityDate>2026-12-01</maturityDate>
+    <currentEndingScheduledBalanceAmount>30000000</currentEndingScheduledBalanceAmount>
+    <paymentStatusLoanCode>0</paymentStatusLoanCode>
+    <reportPeriodInterestRatePercentage>0.0420</reportPeriodInterestRatePercentage>
+    <interestOnlyIndicator>true</interestOnlyIndicator>
+    <property>
+      <propertyName>Seaport Point</propertyName>
+      <propertyTypeCode>OF</propertyTypeCode>
+      <propertyCity>Boston</propertyCity>
+      <propertyState>MA</propertyState>
+      <valuationSecuritizationAmount>52000000</valuationSecuritizationAmount>
+      <mostRecentValuationAmount>52000000</mostRecentValuationAmount>
+      <!-- Intentionally omitted NOI, DSCR and financials date (missing-NOI edge case) -->
+      <mostRecentPhysicalOccupancyPercentage>0.88</mostRecentPhysicalOccupancyPercentage>
+      <mostRecentValuationDate>2016-10-01</mostRecentValuationDate>
+      <valuationSecuritizationDate>2016-10-01</valuationSecuritizationDate>
+    </property>
+  </assets>
+
+  <assets>
+    <assetNumber>TB-05</assetNumber>
+    <reportingPeriodEndDate>2026-11-15</reportingPeriodEndDate>
+    <originationDate>2019-07-25</originationDate>
+    <maturityDate>2029-08-01</maturityDate>
+    <currentEndingScheduledBalanceAmount>20000000</currentEndingScheduledBalanceAmount>
+    <paymentStatusLoanCode>0</paymentStatusLoanCode>
+    <reportPeriodInterestRatePercentage>0.0410</reportPeriodInterestRatePercentage>
+    <interestOnlyIndicator>false</interestOnlyIndicator>
+    <property>
+      <propertyName>Lakeside Gardens</propertyName>
+      <propertyTypeCode>MF</propertyTypeCode>
+      <propertyCity>Columbus</propertyCity>
+      <propertyState>OH</propertyState>
+      <valuationSecuritizationAmount>34000000</valuationSecuritizationAmount>
+      <mostRecentValuationAmount>34000000</mostRecentValuationAmount>
+      <mostRecentDebtServiceCoverageNetOperatingIncomePercentage>1.55</mostRecentDebtServiceCoverageNetOperatingIncomePercentage>
+      <mostRecentPhysicalOccupancyPercentage>0.95</mostRecentPhysicalOccupancyPercentage>
+      <mostRecentNetOperatingIncomeAmount>2200000</mostRecentNetOperatingIncomeAmount>
+      <netOperatingIncomeSecuritizationAmount>2000000</netOperatingIncomeSecuritizationAmount>
+      <mostRecentFinancialsEndDate>2026-06-30</mostRecentFinancialsEndDate>
+      <mostRecentValuationDate>2019-07-01</mostRecentValuationDate>
+      <valuationSecuritizationDate>2019-07-01</valuationSecuritizationDate>
+    </property>
+  </assets>
+
+  <assets>
+    <assetNumber>TB-06</assetNumber>
+    <reportingPeriodEndDate>2026-11-15</reportingPeriodEndDate>
+    <originationDate>2018-05-30</originationDate>
+    <maturityDate>2028-06-01</maturityDate>
+    <currentEndingScheduledBalanceAmount>25000000</currentEndingScheduledBalanceAmount>
+    <paymentStatusLoanCode>0</paymentStatusLoanCode>
+    <reportPeriodInterestRatePercentage>0.0440</reportPeriodInterestRatePercentage>
+    <interestOnlyIndicator>true</interestOnlyIndicator>
+    <loanStructureCode>PP</loanStructureCode>
+    <property>
+      <propertyName>Hudson Yard Annex</propertyName>
+      <propertyTypeCode>OF</propertyTypeCode>
+      <propertyCity>New York</propertyCity>
+      <propertyState>NY</propertyState>
+      <valuationSecuritizationAmount>80000000</valuationSecuritizationAmount>
+      <mostRecentValuationAmount>60000000</mostRecentValuationAmount>
+      <mostRecentDebtServiceCoverageNetOperatingIncomePercentage>1.10</mostRecentDebtServiceCoverageNetOperatingIncomePercentage>
+      <mostRecentPhysicalOccupancyPercentage>0.79</mostRecentPhysicalOccupancyPercentage>
+      <mostRecentNetOperatingIncomeAmount>3500000</mostRecentNetOperatingIncomeAmount>
+      <netOperatingIncomeSecuritizationAmount>4600000</netOperatingIncomeSecuritizationAmount>
+      <mostRecentFinancialsEndDate>2026-06-30</mostRecentFinancialsEndDate>
+      <mostRecentValuationDate>2026-07-01</mostRecentValuationDate>
+      <valuationSecuritizationDate>2018-05-01</valuationSecuritizationDate>
+    </property>
+  </assets>
+</assetData>
