@@ -14,6 +14,7 @@ from .analytics import summarize
 from .ingest import fetch_bytes, fetch_trust_filings, resolve_user_agent, search_abs_ee
 from .longitudinal import compare_tapes, load_dated_tapes
 from .parser import ParseResult, parse_files
+from .refi import RefiAssumptions, refi_report
 from .render import (
     BADGE,
     fmt_money,
@@ -29,6 +30,8 @@ from .render import (
 DEFAULT_FIXTURE = Path("tests/fixtures/synthetic_cmbs_absee.xml")
 DEFAULT_SECOND_FIXTURE = Path("tests/fixtures/synthetic_cmbs_absee_2026_10.xml")
 DEFAULT_FIXTURES = (DEFAULT_FIXTURE, DEFAULT_SECOND_FIXTURE)
+DEFAULT_TRUST_B = Path("tests/fixtures/synthetic_cmbs_absee_trust_b_2026_11.xml")
+DEFAULT_OTHER_TRUSTS = (DEFAULT_TRUST_B,)
 DEFAULT_OUTPUT = Path("docs/index.html")
 
 
@@ -39,6 +42,41 @@ def _load_inputs(paths: Sequence[str | Path]) -> tuple[ParseResult, dict | None]
         longitudinal = compare_tapes(tapes)
         return tapes[-1], longitudinal
     return parse_files(paths), None
+
+
+def _add_refi_args(sp: argparse.ArgumentParser) -> None:
+    sp.add_argument(
+        "--other-trust",
+        nargs="*",
+        default=[str(fp) for fp in DEFAULT_OTHER_TRUSTS],
+        help="ABS-EE XML of OTHER trusts for the same period, used only by the refinance-risk section "
+        "(pari passu notes are collapsed across trusts). Defaults to the synthetic trust-B fixture; pass "
+        "--other-trust with no files for none.",
+    )
+    sp.add_argument(
+        "--refi-rate",
+        type=float,
+        default=RefiAssumptions().rate,
+        help="Assumed refinance rate as a decimal (default 0.07). An assumption, not a market quote.",
+    )
+    sp.add_argument(
+        "--refi-amort-years",
+        type=int,
+        default=RefiAssumptions().amort_years,
+        help="Amortisation of the assumed new loan in years; 0 = interest-only (default 30).",
+    )
+
+
+def _refi_inputs(result: ParseResult, args: argparse.Namespace) -> tuple[list, RefiAssumptions, list[str]]:
+    warnings: list[str] = []
+    loans = list(result.loans)
+    if args.other_trust:
+        other = parse_files(args.other_trust)
+        if other.as_of and result.as_of and other.as_of != result.as_of:
+            warnings.append(f"other-trust tapes are as of {other.as_of}, the main tape {result.as_of}")
+        loans += other.loans
+    a = RefiAssumptions(rate=args.refi_rate, amort_years=args.refi_amort_years or None)
+    return loans, a, warnings
 
 
 def _build_parser() -> argparse.ArgumentParser:
@@ -71,6 +109,12 @@ def _build_parser() -> argparse.ArgumentParser:
         action="store_true",
         help="Do not write output; exit 1 if the existing output file is missing or stale.",
     )
+    _add_refi_args(b)
+
+    rf = sub.add_parser("refi", help="Print the refinance-risk summary (debt yield, refi test, staleness, dedupe).")
+    rf.add_argument("-i", "--input", nargs="+", default=default_inputs, help="Main trust XML tape(s).")
+    rf.add_argument("--json", action="store_true", dest="as_json", help="Emit JSON (exposure rows omitted).")
+    _add_refi_args(rf)
 
     ins = sub.add_parser("inspect", help="Print pool summary metrics from XML tape(s).")
     ins.add_argument(
@@ -121,8 +165,18 @@ def _build_parser() -> argparse.ArgumentParser:
 
 def cmd_build(args: argparse.Namespace) -> int:
     result, longitudinal = _load_inputs(args.input)
+    refi_loans, assumptions, warnings = _refi_inputs(result, args)
+    for w in warnings:
+        print(f"WARNING: {w}", file=sys.stderr)
     out = Path(args.output)
-    rendered = render_html(result, title=args.title, badge=args.badge, longitudinal=longitudinal)
+    rendered = render_html(
+        result,
+        title=args.title,
+        badge=args.badge,
+        longitudinal=longitudinal,
+        refi_loans=refi_loans,
+        refi_assumptions=assumptions,
+    )
     period_note = (
         f" across {longitudinal['period_count']} periods ({longitudinal['start_as_of']} -> {longitudinal['end_as_of']})"
         if longitudinal
@@ -140,7 +194,15 @@ def cmd_build(args: argparse.Namespace) -> int:
         print(f"OK: {out} is up to date ({len(result.loans)} loans{period_note}).")
         return 0
 
-    write_dashboard(result, out, title=args.title, badge=args.badge, longitudinal=longitudinal)
+    write_dashboard(
+        result,
+        out,
+        title=args.title,
+        badge=args.badge,
+        longitudinal=longitudinal,
+        refi_loans=refi_loans,
+        refi_assumptions=assumptions,
+    )
 
     if args.summary_json:
         sp = Path(args.summary_json)
@@ -151,6 +213,49 @@ def cmd_build(args: argparse.Namespace) -> int:
         sp.write_text(json.dumps(payload, indent=2, sort_keys=True) + "\n", encoding="utf-8")
 
     print(f"Wrote {out} ({len(result.loans)} loans from {result.source}{period_note}).")
+    return 0
+
+
+def cmd_refi(args: argparse.Namespace) -> int:
+    result, _ = _load_inputs(args.input)
+    loans, a, warnings = _refi_inputs(result, args)
+    for w in warnings:
+        print(f"WARNING: {w}", file=sys.stderr)
+    rep = refi_report(loans, a)
+    g = rep["refi"]["groups"]
+    if args.as_json:
+        payload = {
+            "assumptions": {"rate": a.rate, "amort_years": a.amort_years, "constant": a.constant,
+                            "min_dscr": a.min_dscr, "min_debt_yield": a.min_debt_yield, "max_ltv": a.max_ltv,
+                            "horizon_end": a.horizon_end},
+            "groups": g,
+            "by_year": rep["refi"]["by_year"],
+            "debt_yield": rep["debt_yield"],
+            "staleness": rep["staleness"],
+            "modifications": rep["modifications"],
+            "dedupe": rep["dedupe"],
+            "universe_note": rep["universe_note"],
+        }
+        print(json.dumps(payload, indent=2, sort_keys=True, default=str))
+        return 0
+    d = rep["dedupe"]
+    print(f"Assumed terms: {a.describe()} (an assumption, not a market quote)")
+    print(f"Loaded:        {d['notes']} active notes in {len(d['by_trust'])} trust(s) -> {d['exposures']} loans")
+    for side in ("office", "other"):
+        s = g[side]
+        legs = ", ".join(f"{k} {fmt_pct(v['fail_share'])}" for k, v in s["legs"].items())
+        print(
+            f"{side.capitalize():<7} due by {a.horizon_end}: {fmt_money(s['balance'])} in {s['count']} loans; "
+            f"fails a leg {fmt_pct(s['fail_any_share'])} ({legs}); passes {fmt_pct(s['pass_share'])}"
+        )
+    dy = rep["debt_yield"]
+    print(f"Debt yield:    office {fmt_pct(dy['office']['debt_yield'])}, other {fmt_pct(dy['other']['debt_yield'])}")
+    v = rep["staleness"]["valuation"]
+    print(
+        f"Haircut:       re-appraised {fmt_pct(v['re-appraised']['haircut'])} ({v['re-appraised']['count']} loans); "
+        f"not re-appraised {fmt_pct(v['not re-appraised']['haircut'])} ({v['not re-appraised']['count']}); never pooled"
+    )
+    print(f"Note:          {rep['universe_note']}")
     return 0
 
 
@@ -291,6 +396,8 @@ def main(argv: Sequence[str] | None = None, getter=None) -> int:
     args = _build_parser().parse_args(argv)
     if args.cmd == "build":
         return cmd_build(args)
+    if args.cmd == "refi":
+        return cmd_refi(args)
     if args.cmd == "inspect":
         return cmd_inspect(args)
     if args.cmd == "compare":

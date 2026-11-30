@@ -19,6 +19,7 @@ from cmbs_distress.render import (
 REPO_ROOT = Path(__file__).resolve().parent.parent
 FIXTURE = Path(__file__).parent / "fixtures" / "synthetic_cmbs_absee.xml"
 FIXTURE_P2 = Path(__file__).parent / "fixtures" / "synthetic_cmbs_absee_2026_10.xml"
+FIXTURE_TRUST_B = Path(__file__).parent / "fixtures" / "synthetic_cmbs_absee_trust_b_2026_11.xml"
 
 
 def test_render_single_period_contains_required_badge_charts_heatmap_and_table():
@@ -162,9 +163,11 @@ def test_render_empty_result_and_svg_edge_cases():
 def test_write_dashboard_and_committed_docs_match_v02_fixtures(tmp_path: Path):
     tapes = load_dated_tapes([FIXTURE, FIXTURE_P2])
     report = compare_tapes(tapes)
-    out = write_dashboard(tapes[-1], tmp_path / "index.html", longitudinal=report)
+    # v0.4: the CLI default also loads the synthetic trust-B fixture for the refinance section
+    refi_loans = tapes[-1].loans + parse_file(FIXTURE_TRUST_B).loans
+    out = write_dashboard(tapes[-1], tmp_path / "index.html", longitudinal=report, refi_loans=refi_loans)
     rendered = out.read_text(encoding="utf-8")
-    assert rendered == render_html(tapes[-1], longitudinal=report)
+    assert rendered == render_html(tapes[-1], longitudinal=report, refi_loans=refi_loans)
 
     committed = REPO_ROOT / "docs" / "index.html"
     assert committed.exists(), "docs/index.html must be generated and committed"

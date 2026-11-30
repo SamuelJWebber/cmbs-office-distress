@@ -14,7 +14,9 @@ from pathlib import Path
 from . import __version__
 from .analytics import BUCKETS, haircut, in_wall, loan_flags, summarize
 from .longitudinal import TIER_LABELS, TIER_RANK
-from .parser import ParseResult
+from .parser import Loan, ParseResult
+from .refi import RefiAssumptions, build_exposures, refi_report, staleness_summary
+from .render_refi import CSS_REFI, render_refi_section
 
 BADGE = (
     "Fixture-proven v0.2 longitudinal prototype \u2014 synthetic data; a live-ingest workflow exists but has not been run on real filings"
@@ -95,6 +97,10 @@ def fmt_pp(v: float | None, digits: int = 1) -> str:
         return f"{0.0:.{digits}f}pp"
     prefix = "+" if v > 0 else ""
     return f"{prefix}{v * 100:.{digits}f}pp"
+
+
+def fmt_months(v: float | None) -> str:
+    return "\u2014" if v is None else f"{v:.1f} months"
 
 
 def fmt_x(v: float | None) -> str:
@@ -1004,8 +1010,16 @@ def render_html(
     title: str = "CMBS Office Distress Monitor",
     badge: str = BADGE,
     longitudinal: dict | None = None,
+    refi_loans: list[Loan] | None = None,
+    refi_assumptions: RefiAssumptions | None = None,
 ) -> str:
     s = summarize(result.loans)
+    # Refinance section: the latest tape plus any other trusts loaded for the same period.
+    rep = refi_report(refi_loans if refi_loans is not None else result.loans, refi_assumptions or RefiAssumptions())
+    # Staleness notes for the headline DSCR / haircut figures (this tape only, office only).
+    st_of = staleness_summary([e for e in build_exposures(result.loans) if e.is_office])
+    reap = st_of["valuation"]["re-appraised"]
+    not_reap = st_of["valuation"]["not re-appraised"]
     ov, of = s["overall"], s["office"]
     wall, d = s["maturity_wall"], s["distress"]
     as_of = result.as_of.isoformat() if result.as_of else "unknown"
@@ -1026,9 +1040,19 @@ def render_html(
         [
             kpi("Current balance", fmt_money(ov["balance"]), f"{ov['loans']} loans \u00b7 office {fmt_pct(_share(of['balance'], ov['balance']))}"),
             kpi("2026\u20132028 maturity wall", fmt_pct(wall["share"]), f"{fmt_money(wall['balance'])} across {wall['count']} loans"),
-            kpi("Office appraisal haircut", fmt_pct(oh["haircut"]), f"pool {fmt_pct(ph['haircut'])} \u00b7 {ph['loans_missing_appraisal']} loans lack an appraisal pair"),
+            kpi(
+                "Office haircut, re-appraised loans",
+                fmt_pct(reap["haircut"]),
+                f"{reap['count']} office loans re-appraised (median value {fmt_months(reap['median_valuation_age_months'])} old) \u00b7 "
+                f"{not_reap['count']} never re-appraised \u00b7 {ph['loans_missing_appraisal']} lack an appraisal pair",
+            ),
             kpi("Special servicing", fmt_pct(d["special_servicing"]["share"]), f"{fmt_money(d['special_servicing']['balance'])} \u00b7 {d['special_servicing']['count']} loans"),
-            kpi("DSCR < 1.00x", fmt_pct(d["dscr_lt_1"]["share"]), f"{d['dscr_lt_1']['count']} loans \u00b7 office wtd DSCR {fmt_x(of['wtd_dscr'])}"),
+            kpi(
+                "DSCR < 1.00x",
+                fmt_pct(d["dscr_lt_1"]["share"]),
+                f"{d['dscr_lt_1']['count']} loans \u00b7 office wtd DSCR {fmt_x(of['wtd_dscr'])} \u00b7 office financials median "
+                f"{fmt_months(st_of['median_dscr_age_months'])} old, {fmt_pct(st_of['stale_dscr_share'])} of office balance > 18 months",
+            ),
             kpi("Realized losses", fmt_money(ov["realized_loss"]), f"office {fmt_money(of['realized_loss'])}"),
         ]
     )
@@ -1059,7 +1083,7 @@ def render_html(
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{esc(title)}</title>
 <meta name="description" content="Loan-level CMBS distress dashboard built from SEC Form ABS-EE asset data: appraisal haircuts, longitudinal monthly migration, 2026-2028 maturity wall, and DSCR/occupancy/special-servicing buckets by metro and property type.">
-<style>{CSS}</style>
+<style>{CSS}{CSS_REFI}</style>
 </head>
 <body>
 <header><div class="wrap">
@@ -1071,6 +1095,8 @@ def render_html(
 <section><div class="kpis">{kpis}</div></section>
 
 {longitudinal_html}
+
+{render_refi_section(rep)}
 
 <section class="grid3">
 <div class="card"><h3>Maturity wall, 2026\u20132028</h3>{svg_maturity_wall(wall)}
@@ -1103,6 +1129,9 @@ def render_html(
 <div class="card"><h2>Evidence</h2><table class="ev"><thead><tr><th>Claim</th><th>Level</th></tr></thead><tbody>
 <tr><td>Parser, snapshot analytics, longitudinal migration/velocity, and this page reproduce the synthetic fixtures exactly</td><td>fixture-proven</td></tr>
 <tr><td>XML labels (including <code>paymentStatusLoanCode</code> &amp; <code>originationDate</code>) match live EX-102 filings</td><td>unverified</td></tr>
+<tr><td>Refinance test, debt yield, DSCR/valuation staleness split, modification counts and pari passu dedupe reproduce hand-computed synthetic cases</td><td>fixture-proven</td></tr>
+<tr><td>v0.4 labels (<code>mostRecentNetOperatingIncomeAmount</code>, <code>reportPeriodInterestRatePercentage</code>, <code>interestOnlyIndicator</code>, <code>mostRecentFinancialsEndDate</code>, <code>mostRecentValuationDate</code>, <code>valuationSecuritizationDate</code>, <code>modificationCode</code>, <code>lastModificationDate</code>, <code>postModificationMaturityDate</code>, <code>hyperAmortizingDate</code>, <code>loanStructureCode</code>) and the pari passu code value <code>PP</code> match live EX-102 filings</td><td>unverified</td></tr>
+<tr><td>Pari passu notes can be matched across trusts by property name, city, state and maturity</td><td>unverified (no real multi-trust run yet)</td></tr>
 <tr><td>Numbers on this page describe any real trust</td><td>no \u2014 the inputs are synthetic</td></tr>
 <tr><td>Live ingestion from SEC EDGAR</td><td>unverified (fetch commands and a dispatch-only workflow exist and are tested offline; no live run yet, and it needs the <code>CMBS_CONTACT</code> secret)</td></tr>
 </tbody></table>
@@ -1127,9 +1156,20 @@ def write_dashboard(
     title: str = "CMBS Office Distress Monitor",
     badge: str = BADGE,
     longitudinal: dict | None = None,
+    refi_loans: list[Loan] | None = None,
+    refi_assumptions: RefiAssumptions | None = None,
 ) -> Path:
     p = Path(out)
     p.parent.mkdir(parents=True, exist_ok=True)
     with p.open("w", encoding="utf-8", newline="\n") as fh:
-        fh.write(render_html(result, title=title, badge=badge, longitudinal=longitudinal))
+        fh.write(
+            render_html(
+                result,
+                title=title,
+                badge=badge,
+                longitudinal=longitudinal,
+                refi_loans=refi_loans,
+                refi_assumptions=refi_assumptions,
+            )
+        )
     return p
