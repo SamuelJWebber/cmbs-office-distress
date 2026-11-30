@@ -13,7 +13,7 @@ Every claim in this repository uses a strict four-tier evidence vocabulary:
 | **fixture-proven** | Verified by automated pytest assertions against synthetic XML fixtures | XML parser, snapshot analytics, longitudinal multi-filing migration & velocity engine, static HTML/SVG dashboard, CLI, User-Agent validation |
 | **seen on the data** | Observed in a real downloaded SEC Form ABS-EE EX-102 XML filing | None yet |
 | **seen live** | Observed on deployed GitHub Pages or a live Actions ingestion run | None yet |
-| **unverified** | Written from SEC ABS-EE schema specification, not yet checked against live filings | Live EX-102 tag variations (including `paymentStatusLoanCode` and `originationDate`), alternate label fallbacks, live EDGAR fetch helpers |
+| **unverified** | Written from SEC ABS-EE schema specification, not yet checked against live filings | Live EX-102 tag variations (including `paymentStatusLoanCode` and `originationDate`), alternate label fallbacks, live EDGAR fetch helpers, every v0.4 refinance-risk label and the pari passu matching rule |
 
 ## What Is Built
 
@@ -39,6 +39,28 @@ Every claim in this repository uses a strict four-tier evidence vocabulary:
   - **Vintage & maturity-year cohort exposure tables**: reconciling pool share, office share, distress, special-servicing inflows, haircuts, MoM valuation velocity, and incremental losses across maturity years and origination vintages
 - **`src/cmbs_distress/render.py`** — Generates a deterministic, self-contained static dashboard at `docs/index.html` (embedded CSS, 5 inline SVG charts including MoM appraisal valuation waterfall and multi-period distress trajectory, credit migration matrix, transition log, maturity/vintage cohort tables, Metro × Property-Type heatmap, and client-side filterable/sortable loan table with zero external scripts or fonts).
 - **`src/cmbs_distress/ingest.py`** — Actions-ready SEC EDGAR fetcher enforcing a compliant `"<name> <contact-email>"` User-Agent from `CMBS_CONTACT` (no URLs or parentheses) and polite request pacing. Never invoked by tests.
+
+## Refinance risk at maturity (v0.4 branch work, fixture-proven only)
+
+Office CMBS losses since 2023 have come mostly from **maturity default**: the loan cannot be refinanced when it comes due. DSCR < 1.00x and occupancy < 75% are term-default flags and miss that. `src/cmbs_distress/refi.py` adds the maturity view; the dashboard shows it as a **Refinance risk at maturity** section.
+
+| Piece | Definition | Evidence |
+| --- | --- | --- |
+| New parser fields | `mostRecentNetOperatingIncomeAmount` and `netOperatingIncomeSecuritizationAmount` (summed over property blocks), `reportPeriodInterestRatePercentage`, `interestOnlyIndicator`, `mostRecentFinancialsEndDate`, `mostRecentValuationDate`, `valuationSecuritizationDate`, `modificationCode`, `lastModificationDate`, `postModificationMaturityDate`, `hyperAmortizingDate` (ARD), `loanStructureCode` (pari passu = `PP`) | fixture-proven parsing; **labels unverified** against real EX-102 |
+| Debt yield | most recent NOI / balance; pools value-weighted (Σ NOI / Σ balance); buckets < 8%, 8–10%, ≥ 10%. Missing NOI gives None, never 0 | fixture-proven |
+| Refinance test | at an **assumed** rate (default 7.00%, 30-year amortising; `--refi-rate`, `--refi-amort-years`, 0 = IO): DSCR ≥ 1.25x **and** debt yield ≥ 10% **and** LTV on the latest valuation ≤ 65%. Fails are strict (< 1.25x, < 10%, > 65%). Refinance date = ARD if earlier, else maturity after extension; window = on or before 2028, including loans already past maturity. Reported by leg, office vs other, by year | fixture-proven |
+| Staleness | DSCR age = reporting date − financials end date (≤ 12, 12–18, > 18 months). Haircuts split into re-appraised / not re-appraised / unknown and **never pooled** (servicers re-appraise mostly troubled loans, so a pooled haircut is biased toward zero) | fixture-proven |
+| Modifications | counts and balance by `modificationCode`, extensions, matured-but-outstanding, ARD loans | fixture-proven |
+| Pari passu dedupe | notes of one loan in different loaded trusts (matched on property name, city, state, maturity) become one exposure: dollars add, loan counts and debt yield do not double-count. A lone pari passu note is "incomplete" and not scored | fixture-proven with a loan split across two synthetic trusts; matching rule **unverified** on real data |
+| Universe | ABS-EE covers public (mostly conduit) trusts; most SASB office deals are 144A and file none | stated on the page |
+
+```bash
+python -m cmbs_distress refi                                   # text summary (both synthetic trusts)
+python -m cmbs_distress refi --refi-rate 0.06 --refi-amort-years 0 --json
+python -m cmbs_distress build --other-trust                    # page without the second trust
+```
+
+The numbers in that section come from synthetic fixtures (trust A plus `tests/fixtures/synthetic_cmbs_absee_trust_b_2026_11.xml`) and describe no real trust.
 
 ## Quickstart
 
@@ -93,13 +115,19 @@ SEC EDGAR fair-access rules require every automated request to declare a contact
 │   ├── analytics.py
 │   ├── longitudinal.py
 │   ├── render.py
+│   ├── refi.py
+│   ├── render_refi.py
 │   ├── ingest.py
 │   └── cli.py
 ├── tests/
 │   ├── fixtures/
 │   │   ├── synthetic_cmbs_absee.xml
-│   │   └── synthetic_cmbs_absee_2026_10.xml
+│   │   ├── synthetic_cmbs_absee_2026_10.xml
+│   │   └── synthetic_cmbs_absee_trust_b_2026_11.xml
 │   ├── test_parser.py
+│   ├── test_parser_refi.py
+│   ├── test_refi.py
+│   ├── test_render_refi.py
 │   ├── test_analytics.py
 │   ├── test_longitudinal.py
 │   ├── test_render.py
